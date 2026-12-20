@@ -1,0 +1,88 @@
+:root {
+  --ink: #14232f;
+  --paper: #eef1f4;
+  --tape: #f2b705;
+  --tape-dark: #d19f04;
+
+  --bs-body-font-family: "Poppins", system-ui, sans-serif;
+  --bs-body-color: var(--ink);
+  --bs-body-bg: var(--paper);
+  --bs-border-radius: 0.5rem;
+}
+
+body { background: var(--paper); }
+
+.app {
+  max-width: 980px;
+  padding-top: 3rem;
+  padding-bottom: 3rem;
+}
+
+.app-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  letter-spacing: -0.01em;
+  margin-bottom: 0.25rem;
+}
+
+.panel {
+  border: 1px solid #d5dbe1;
+  border-radius: 0.75rem;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ruler {
+  height: 22px;
+  background:
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 10px) bottom / 100% 8px no-repeat,
+    repeating-linear-gradient(90deg, var(--ink) 0 1px, transparent 1px 50px) bottom / 100% 16px no-repeat,
+    var(--tape);
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--ink);
+  box-shadow: 0 0 0 0.25rem rgba(242, 183, 5, 0.45);
+}
+
+.btn-accent {
+  --bs-btn-color: var(--ink);
+  --bs-btn-bg: var(--tape);
+  --bs-btn-border-color: var(--tape);
+  --bs-btn-hover-color: var(--ink);
+  --bs-btn-hover-bg: var(--tape-dark);
+  --bs-btn-hover-border-color: var(--tape-dark);
+  --bs-btn-active-color: var(--ink);
+  --bs-btn-active-bg: var(--tape-dark);
+  --bs-btn-active-border-color: var(--tape-dark);
+  --bs-btn-focus-shadow-rgb: 20, 35, 47;
+  font-weight: 600;
+}
+
+.empty {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #5d6b77;
+  background: var(--paper);
+  border-radius: var(--bs-border-radius);
+}
+
+.result-from { color: #5d6b77; font-size: 1.1rem; }
+
+.result-value {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: clamp(2rem, 5.5vw, 3rem);
+  line-height: 1.05;
+  word-break: break-word;
+}
+
+#tabulka td:first-child { color: #5d6b77; }
+#tabulka td:last-child  { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
+#tabulka tr.aktivni td  { background: rgba(242, 183, 5, 0.22); }
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
